@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Sanmiri Family Restaurant | Best Restaurant in Godagama</title>
+<meta name="description" content="Enjoy delicious Sri Lankan food at Grand Sanmiri Family Restaurant in Godagama. Affordable prices, large portions, dine-in, takeaway and delivery available.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{brown:{50:'#fdf8f0',100:'#f9edda',200:'#f2d8b0',300:'#e9be7d',400:'#df9f4a',500:'#d68933',600:'#b86d26',700:'#995421',800:'#7d4421',900:'#3d2211',950:'#1a0e06'},gold:{50:'#fefce8',100:'#fef9c3',200:'#fef08a',300:'#fde047',400:'#facc15',500:'#d4a017',600:'#b8860b',700:'#a16207',800:'#854d0e',900:'#713f12'}},fontFamily:{sans:['Inter','sans-serif'],serif:['Playfair Display','serif']}}}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#fff;color:#3d2211;overflow-x:hidden}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#fdf8f0}
+::-webkit-scrollbar-thumb{background:#b8860b;border-radius:4px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulseGold{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,0.4)}50%{box-shadow:0 0 0 15px rgba(212,160,23,0)}}
+@keyframes rotateSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.anim{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
+.anim.vis{opacity:1;transform:translateY(0)}
+.anim.d1{transition-delay:.1s}.anim.d2{transition-delay:.2s}.anim.d3{transition-delay:.3s}
+.anim.d4{transition-delay:.4s}.anim.d5{transition-delay:.5s}
+.hero-ov{background:linear-gradient(135deg,rgba(26,14,6,0.85),rgba(61,34,17,0.7) 50%,rgba(26,14,6,0.8))}
+.hero-pat{background-image:radial-gradient(rgba(212,160,23,0.08) 1px,transparent 1px);background-size:30px 30px}
+.nav-scrolled{background:rgba(26,14,6,0.95)!important;backdrop-filter:blur(20px)!important;box-shadow:0 4px 30px rgba(0,0,0,0.3)!important}
+.gold-txt{background:linear-gradient(135deg,#fde047,#d4a017,#b8860b,#d4a017);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite}
+.card-h{transition:all 0.4s cubic-bezier(0.16,1,0.3,1)}
+.card-h:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(61,34,17,0.15)}
+.gal{overflow:hidden;position:relative;cursor:pointer}
+.gal img{transition:transform 0.7s cubic-bezier(0.16,1,0.3,1)}
+.gal:hover img{transform:scale(1.1)}
+.gal::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,14,6,0.7),transparent 50%);opacity:0;transition:opacity 0.4s}
+.gal:hover::after{opacity:1}
+.gal .gov{position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2;transform:translateY(20px);opacity:0;transition:all 0.4s}
+.gal:hover .gov{transform:translateY(0);opacity:1}
+.lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.95);display:none;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.lb.on{display:flex;animation:fadeUp 0.3s ease}
+.lb img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:12px;box-shadow:0 25px 80px rgba(0,0,0,0.5)}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(212,160,23,0.9);color:#1a0e06;width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s}
+.lb-btn:hover{background:#fde047;transform:translateY(-50%) scale(1.1)}
+.lb-prev{left:20px}.lb-next{right:20px}
+.lb-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.1);color:#fff;width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s}
+.lb-close:hover{background:rgba(255,255,255,0.3)}
+.sdiv{width:80px;height:3px;background:linear-gradient(90deg,#d4a017,#fde047,#d4a017);border-radius:2px;margin:0 auto}
+.wa-float{position:fixed;bottom:90px;right:24px;z-index:1000;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:all 0.3s;animation:pulseGold 2s infinite}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,0.6)}
+.mob-call{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:linear-gradient(135deg,#b8860b,#d4a017);padding:12px 20px;display:none;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:600;box-shadow:0 -4px 20px rgba(0,0,0,0.2)}
+@media(max-width:768px){.mob-call{display:flex}.wa-float{bottom:72px}}
+.rcard{position:relative}
+.rcard::before{content:'\201C';position:absolute;top:-10px;left:20px;font-size:80px;font-family:'Playfair Display',serif;color:rgba(212,160,23,0.15);line-height:1}
+.mcard{overflow:hidden;border-radius:16px;cursor:pointer;position:relative}
+.mcard::after{content:'View Full Menu';position:absolute;inset:0;background:rgba(26,14,6,0.7);display:flex;align-items:center;justify-content:center;color:#fde047;font-weight:600;font-size:14px;opacity:0;transition:opacity 0.3s;letter-spacing:1px}
+.mcard:hover::after{opacity:1}
+.mcard img{transition:transform 0.5s}
+.mcard:hover img{transform:scale(1.05)}
+.svc{position:relative;overflow:hidden}
+.svc::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#d4a017,#fde047);transform:scaleX(0);transition:transform 0.4s;transform-origin:left}
+.svc:hover::before{transform:scaleX(1)}
+.ham span{display:block;width:24px;height:2px;background:#fff;transition:all 0.3s;margin:5px 0}
+.ham.on span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.ham.on span:nth-child(2){opacity:0}
+.ham.on span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mmenu{position:fixed;top:0;right:-100%;width:80%;max-width:350px;height:100vh;background:linear-gradient(180deg,#1a0e06,#3d2211);z-index:9998;transition:right 0.4s cubic-bezier(0.16,1,0.3,1);padding:100px 30px 30px}
+.mmenu.on{right:0}
+.mover{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9997;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.mover.on{opacity:1;pointer-events:all}
+.fiw{width:70px;height:70px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;transition:all 0.3s}
+</style>
+</head>
+<body>
+
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-[9999] transition-all duration-500" style="background:transparent">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<a href="#hero" class="flex items-center gap-3 group">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-white font-serif font-bold text-lg border-2 border-gold-500/50">G</div>
+<div>
+<span class="text-white font-serif font-bold text-lg leading-tight block">Grand Sanmiri</span>
+<span class="text-gold-400 text-[10px] tracking-[3px] uppercase">Family Restaurant</span>
+</div>
+</a>
+<div class="hidden lg:flex items-center gap-8">
+<a href="#about" class="text-white/80 hover:text-gold-400 text-sm font-medium transition-colors">About</a>
+<a href="#why-us" class="text-white/80 hover:text-gold-400 text-sm font-medium transition-colors">Why Us</a>
+<a href="#menu" class="text-white/80 hover:text-gold-400 text-sm font-medium transition-colors">Menu</a>
+<a href="#gallery" class="text-white/80 hover:text-gold-400 text-sm font-medium transition-colors">Gallery</a>
+<a href="#reviews" class="text-white/80 hover:text-gold-400 text-sm font-medium transition-colors">Reviews</a>
+<a href="#services" class="text-white/80 hover:text-gold-400 text-sm font-medium transition-colors">Services</a>
+<a href="#contact" class="text-white/80 hover:text-gold-400 text-sm font-medium transition-colors">Contact</a>
+</div>
+<div class="hidden lg:flex items-center gap-3">
+<a href="tel:+94117114115" class="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gold-400 border border-gold-500/30 rounded-full hover:bg-gold-500/10 transition-all">
+<span class="iconify" data-icon="lucide:phone" data-width="14"></span>Call Now</a>
+<a href="#menu" class="flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-gradient-to-r from-gold-600 to-gold-500 text-brown-950 rounded-full shadow-lg shadow-gold-500/20 hover:from-gold-500 hover:to-gold-400 transition-all">
+<span class="iconify" data-icon="lucide:book-open" data-width="14"></span>View Menu</a>
+</div>
+<button class="ham lg:hidden relative z-[9999]" id="hamBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</div>
+</div>
+</nav>
+
+<div class="mover" id="mover"></div>
+<div class="mmenu" id="mmenu">
+<div class="flex flex-col gap-1">
+<a href="#hero" class="text-white/80 hover:text-gold-400 text-lg font-medium py-3 border-b border-white/5" onclick="closeMM()">Home</a>
+<a href="#about" class="text-white/80 hover:text-gold-400 text-lg font-medium py-3 border-b border-white/5" onclick="closeMM()">About</a>
+<a href="#why-us" class="text-white/80 hover:text-gold-400 text-lg font-medium py-3 border-b border-white/5" onclick="closeMM()">Why Us</a>
+<a href="#menu" class="text-white/80 hover:text-gold-400 text-lg font-medium py-3 border-b border-white/5" onclick="closeMM()">Menu</a>
+<a href="#gallery" class="text-white/80 hover:text-gold-400 text-lg font-medium py-3 border-b border-white/5" onclick="closeMM()">Gallery</a>
+<a href="#reviews" class="text-white/80 hover:text-gold-400 text-lg font-medium py-3 border-b border-white/5" onclick="closeMM()">Reviews</a>
+<a href="#services" class="text-white/80 hover:text-gold-400 text-lg font-medium py-3 border-b border-white/5" onclick="closeMM()">Services</a>
+<a href="#contact" class="text-white/80 hover:text-gold-400 text-lg font-medium py-3 border-b border-white/5" onclick="closeMM()">Contact</a>
+</div>
+<div class="mt-8 flex flex-col gap-3">
+<a href="tel:+94117114115" class="flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold bg-gradient-to-r from-gold-600 to-gold-500 text-brown-950 rounded-xl">
+<span class="iconify" data-icon="lucide:phone" data-width="16"></span>Call Now</a>
+</div>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+<img src="https://scontent.fcmb12-1.fna.fbcdn.net/v/t39.30808-6/469220867_122132127980444703_8782817938431302758_n.jpg?_nc_cat=106&amp;ccb=1-7&amp;_nc_sid=7b2446&amp;_nc_eui2=AeHmcAIOODsEQN3SN30Hrf1rMV13MVoq-5ExXXcxWir7ke8YNtsc674cUuNXQk_1ZYLfAz9bMzVzwosvYc0nk0lU&amp;_nc_ohc=baF_IgIVZFMQ7kNvwEcMAGJ&amp;_nc_oc=Adptk2SUKln8wTyQ3QCI94Aw6-oTwo2NrBsXQGNAyoluECwJxLx7VvWWx59EwDEVTp62R165QZpWvw8L-H5jPhIl&amp;_nc_zt=23&amp;_nc_ht=scontent.fcmb12-1.fna&amp;_nc_gid=ix-Pkc3go2PyPN_G9A4fng&amp;oh=00_Af3DiBRw76m7mbg7SQ22yuZiP2_6g4QMdRGTCfnxsxxmcQ&amp;oe=69F1085F" alt="Grand Sanmiri Restaurant" class="absolute inset-0 w-full h-full object-cover">
+<div class="hero-ov absolute inset-0"></div>
+<div class="hero-pat absolute inset-0"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-gold-500/10 rounded-full" style="animation:rotateSlow 60s linear infinite"></div>
+<div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-gold-500/10 border border-gold-500/20 rounded-full mb-8" style="animation:fadeUp 0.6s ease forwards">
+<span class="w-2 h-2 bg-gold-400 rounded-full animate-pulse"></span>
+<span class="text-gold-400 text-xs tracking-[3px] uppercase font-medium">Authentic Sri Lankan Cuisine</span>
+</div>
+<h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6" style="animation:fadeUp 0.8s ease forwards 0.2s;opacity:0">
+Delicious Sri Lankan Dining<br><span class="gold-txt">for the Whole Family</span>
+</h1>
+<p class="text-white/70 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed" style="animation:fadeUp 0.8s ease forwards 0.4s;opacity:0">
+Enjoy authentic Sri Lankan flavors, generous portions, and a warm family-friendly atmosphere in Godagama.
+</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4" style="animation:fadeUp 0.8s ease forwards 0.6s;opacity:0">
+<a href="#menu" class="group flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-gold-600 to-gold-500 text-brown-950 font-bold rounded-full text-sm shadow-lg shadow-gold-500/30 hover:shadow-gold-500/50 hover:scale-105 transition-all duration-300">
+<span class="iconify" data-icon="lucide:book-open" data-width="18"></span>View Menu<span class="iconify group-hover:translate-x-1 transition-transform" data-icon="lucide:arrow-right" data-width="16"></span></a>
+<a href="tel:+94117114115" class="group flex items-center gap-2 px-8 py-4 border-2 border-white/20 text-white font-semibold rounded-full text-sm hover:border-gold-400 hover:text-gold-400 transition-all duration-300">
+<span class="iconify" data-icon="lucide:phone" data-width="18"></span>Call Now</a>
+</div>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2" style="animation:float 3s ease-in-out infinite">
+<div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2"><div class="w-1 h-3 bg-gold-400 rounded-full animate-bounce"></div></div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-20 lg:py-28 bg-brown-50 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+<div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+<div class="anim relative">
+<div class="relative">
+<img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHTKgOL3fnNqHNVgldj1Lbyq5eljEchpUytdvwPuTBykvtiEPLuBcMBWMYUZ0x-P3UYz_mV2G26ljMGX6NWPaHhMnsSSzcI_DLTHuVJHpvu0LYRp9U3H5t45s7rFMGoVs42_14ypg=w400-h530-k-no" alt="Grand Sanmiri Interior" class="w-full max-w-md mx-auto rounded-2xl shadow-2xl object-cover aspect-[4/5]">
+<div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-gold-500/40 rounded-tl-2xl"></div>
+<div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-gold-500/40 rounded-br-2xl"></div>
+</div>
+<div class="absolute -bottom-6 -right-2 sm:right-4 bg-white rounded-xl shadow-xl p-4 border border-gold-100">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-gold-500/10 rounded-lg flex items-center justify-center text-2xl">🍛</div>
+<div><p class="text-2xl font-bold text-brown-900">100+</p><p class="text-xs text-brown-500">Sri Lankan Dishes</p></div>
+</div></div>
+</div>
+<div>
+<div class="anim"><span class="inline-flex items-center gap-2 px-3 py-1.5 bg-gold-500/10 border border-gold-500/20 rounded-full text-gold-700 text-xs tracking-[2px] uppercase font-medium mb-4">
+<span class="iconify" data-icon="lucide:heart" data-width="12"></span>Our Story</span></div>
+<h2 class="anim d1 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brown-900 leading-tight mb-6">
+A Taste of Sri Lanka,<br><span class="text-gold-600">Made for Families</span></h2>
+<div class="anim d2 sdiv !mx-0 mb-8"></div>
+<p class="anim d2 text-brown-700 text-base leading-relaxed mb-6">
+Welcome to <strong class="text-brown-900">Grand Sanmiri Family Restaurant</strong> — where every meal feels like home. Nestled on High Level Road in Godagama, we serve authentic Sri Lankan dishes crafted from time-honored recipes and the freshest local ingredients.</p>
+<p class="anim d3 text-brown-700 text-base leading-relaxed mb-8">
+Whether you're craving a fiery rice and curry, hoppers for breakfast, or a hearty kottu roti, our kitchen delivers bold flavors and <strong class="text-brown-900">generous portions</strong> that keep families coming back. With prices from just Rs 1 to Rs 1,000, everyone can enjoy a satisfying meal.</p>
+<div class="anim d4 grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+<div class="flex items-start gap-3"><div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><span class="iconify text-green-600" data-icon="lucide:check" data-width="16"></span></div><div><p class="font-semibold text-brown-900 text-sm">Family-Friendly</p><p class="text-brown-500 text-xs">Warm and welcoming for all ages</p></div></div>
+<div class="flex items-start gap-3"><div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><span class="iconify text-green-600" data-icon="lucide:check" data-width="16"></span></div><div><p class="font-semibold text-brown-900 text-sm">Affordable Prices</p><p class="text-brown-500 text-xs">Rs 1 to Rs 1,000 range</p></div></div>
+<div class="flex items-start gap-3"><div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><span class="iconify text-green-600" data-icon="lucide:check" data-width="16"></span></div><div><p class="font-semibold text-brown-900 text-sm">Generous Portions</p><p class="text-brown-500 text-xs">Satisfying meals every time</p></div></div>
+<div class="flex items-start gap-3"><div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><span class="iconify text-green-600" data-icon="lucide:check" data-width="16"></span></div><div><p class="font-semibold text-brown-900 text-sm">Air-Conditioned</p><p class="text-brown-500 text-xs">Comfortable dining always</p></div></div>
+</div>
+<a href="#menu" class="anim d5 inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gold-600 to-gold-500 text-brown-950 font-bold rounded-full text-sm shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 hover:scale-105 transition-all duration-300">
+Explore Our Menu<span class="iconify" data-icon="lucide:arrow-right" data-width="16"></span></a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHY US -->
+<section id="why-us" class="py-20 lg:py-28 bg-gradient-to-b from-brown-950 to-brown-900 relative overflow-hidden">
+<div class="hero-pat absolute inset-0 opacity-50"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+<div class="text-center mb-16">
+<span class="anim inline-flex items-center gap-2 px-3 py-1.5 bg-gold-500/10 border border-gold-500/20 rounded-full text-gold-400 text-xs tracking-[2px] uppercase font-medium mb-4">
+<span class="iconify" data-icon="lucide:award" data-width="12"></span>Why Choose Us</span>
+<h2 class="anim d1 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">What Makes Us <span class="gold-txt">Special</span></h2>
+<div class="anim d2 sdiv mb-6"></div>
+<p class="anim d2 text-white/60 text-base max-w-xl mx-auto">From the moment you walk in, you will experience the Grand Sanmiri difference.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+<div class="anim card-h text-center p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm group">
+<div class="fiw bg-gold-500/10 border border-gold-500/20 mx-auto mb-4 group-hover:bg-gold-500/20 transition-colors">🍛</div>
+<h3 class="text-white font-semibold text-sm mb-1">Tasty Food</h3><p class="text-white/50 text-xs">Authentic Sri Lankan flavors</p></div>
+<div class="anim d1 card-h text-center p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm group">
+<div class="fiw bg-gold-500/10 border border-gold-500/20 mx-auto mb-4 group-hover:bg-gold-500/20 transition-colors">🍽️</div>
+<h3 class="text-white font-semibold text-sm mb-1">Large Portions</h3><p class="text-white/50 text-xs">Generous servings always</p></div>
+<div class="anim d2 card-h text-center p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm group">
+<div class="fiw bg-gold-500/10 border border-gold-500/20 mx-auto mb-4 group-hover:bg-gold-500/20 transition-colors">💰</div>
+<h3 class="text-white font-semibold text-sm mb-1">Affordable Prices</h3><p class="text-white/50 text-xs">Rs 1 to Rs 1,000</p></div>
+<div class="anim d3 card-h text-center p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm group">
+<div class="fiw bg-gold-500/10 border border-gold-500/20 mx-auto mb-4 group-hover:bg-gold-500/20 transition-colors">🤝</div>
+<h3 class="text-white font-semibold text-sm mb-1">Friendly Service</h3><p class="text-white/50 text-xs">Treated like family</p></div>
+<div class="anim d4 card-h text-center p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm group">
+<div class="fiw bg-gold-500/10 border border-gold-500/20 mx-auto mb-4 group-hover:bg-gold-500/20 transition-colors">🚗</div>
+<h3 class="text-white font-semibold text-sm mb-1">Multi-Service</h3><p class="text-white/50 text-xs">Dine-in / Takeaway / Delivery</p></div>
+<div class="anim d5 card-h text-center p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm group">
+<div class="fiw bg-gold-500/10 border border-gold-500/20 mx-auto mb-4 group-hover:bg-gold-500/20 transition-colors">🅿️</div>
+<h3 class="text-white font-semibold text-sm mb-1">Free Parking</h3><p class="text-white/50 text-xs">Hassle-free visit</p></div>
+</div>
+</div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="py-20 lg:py-28 bg-white relative overflow-hidden">
+<div class="absolute top-0 left-0 w-80 h-80 bg-gold-500/5 rounded-full blur-3xl"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+<div class="text-center mb-16">
+<span class="anim inline-flex items-center gap-2 px-3 py-1.5 bg-gold-500/10 border border-gold-500/20 rounded-full text-gold-700 text-xs tracking-[2px] uppercase font-medium mb-4">
+<span class="iconify" data-icon="lucide:book-open" data-width="12"></span>Our Menu</span>
+<h2 class="anim d1 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brown-900 leading-tight mb-4">Explore Our <span class="text-gold-600">Delicious Menu</span></h2>
+<div class="anim d2 sdiv mb-6"></div>
+<p class="anim d2 text-brown-600 text-base max-w-xl mx-auto">From traditional rice and curry to specialty dishes — something for every taste and budget.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+<div class="anim mcard aspect-[3/4] shadow-lg" onclick="openLB('menu',0)"><img src="https://lh3.googleusercontent.com/p/AF1QipNSauq70BxcOJjWaGkkGuyU2UbOyzxkY6UNdImu=w406-h574-k-no" alt="Menu 1" class="w-full h-full object-cover"></div>
+<div class="anim d1 mcard aspect-[3/4] shadow-lg" onclick="openLB('menu',1)"><img src="https://lh3.googleusercontent.com/p/AF1QipMJttSg6NAs6czyEmxp_467hNtd-B3Jme1cTv1V=w406-h574-k-no" alt="Menu 2" class="w-full h-full object-cover"></div>
+<div class="anim d2 mcard aspect-[3/4] shadow-lg" onclick="openLB('menu',2)"><img src="https://lh3.googleusercontent.com/p/AF1QipM85Y8y9LcS1rTO4JHBnh8aCnLummPUCFJDExaI=w406-h574-k-no" alt="Menu 3" class="w-full h-full object-cover"></div>
+<div class="anim d3 mcard aspect-[3/4] shadow-lg" onclick="openLB('menu',3)"><img src="https://lh3.googleusercontent.com/p/AF1QipPBiGxsOjje9u0O3Y8Bo2LgIQUR5jPgGmV-QTC7=w406-h574-k-no" alt="Menu 4" class="w-full h-full object-cover"></div>
+<div class="anim d1 mcard aspect-[3/4] shadow-lg" onclick="openLB('menu',4)"><img src="https://lh3.googleusercontent.com/p/AF1QipOye9-Bx4Cg1Ei27FwsS572XUnRzxYxcPF6R7R1=w406-h574-k-no" alt="Menu 5" class="w-full h-full object-cover"></div>
+<div class="anim d2 mcard aspect-[3/4] shadow-lg" onclick="openLB('menu',5)"><img src="https://lh3.googleusercontent.com/p/AF1QipOrJJoZzi8ALuciVjLU89c4Gqr2Q07UrhwKa6KN=w406-h574-k-no" alt="Menu 6" class="w-full h-full object-cover"></div>
+<div class="anim d3 mcard aspect-[3/4] shadow-lg" onclick="openLB('menu',6)"><img src="https://lh3.googleusercontent.com/p/AF1QipOaXL83HBOpvo_xeV2zpYA0fuCQfqiNRxxw57ZM=w406-h574-k-no" alt="Menu 7" class="w-full h-full object-cover"></div>
+<div class="anim d4 mcard aspect-[3/4] shadow-lg" onclick="openLB('menu',7)"><img src="https://lh3.googleusercontent.com/p/AF1QipO9TWI7pI0S-bndIWJXWjP0ElOzpCqKsOS9qXnA=w406-h574-k-no" alt="Menu 8" class="w-full h-full object-cover"></div>
+</div>
+<div class="anim text-center mt-10">
+<a href="tel:+94117114115" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gold-600 to-gold-500 text-brown-950 font-bold rounded-full text-sm shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 hover:scale-105 transition-all">
+<span class="iconify" data-icon="lucide:phone" data-width="16"></span>Call to Order</a>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="py-20 lg:py-28 bg-brown-50 relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+<div class="text-center mb-16">
+<span class="anim inline-flex items-center gap-2 px-3 py-1.5 bg-gold-500/10 border border-gold-500/20 rounded-full text-gold-700 text-xs tracking-[2px] uppercase font-medium mb-4">
+<span class="iconify" data-icon="lucide:camera" data-width="12"></span>Gallery</span>
+<h2 class="anim d1 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brown-900 leading-tight mb-4">A Glimpse of <span class="text-gold-600">Grand Sanmiri</span></h2>
+<div class="anim d2 sdiv mb-6"></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+<div class="anim gal rounded-2xl aspect-square" onclick="openLB('gallery',0)"><img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAF7RJqvZXEww6LbcnvemGnEx9xNB27YE9keZeeSSPUPrW-agtEfTGfsNKL5yg7oEMsQ79nq4fL14_ztyJ-60nVLzHkDHoMs1ppWQUCbkDCDS8mPN53A8mykQ-wAL60IWE8C3gewnmMsxLMG=w600-h800-k-no" alt="Gallery 1" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+<div class="anim d1 gal rounded-2xl aspect-square" onclick="openLB('gallery',1)"><img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHaHN-r6IJVWChhYvo9_Q0h4pMbcOjcgEb1wKSMwHR9jHgyqUq8VyX1t1jY718eGhYFzmzTx5F91DJ36rVc0RXVTNgSTqz-AhKsNo7OKw6icfiTAshoHc7923qfKNR9HnyidHk=w600-h800-k-no" alt="Gallery 2" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+<div class="anim d2 gal rounded-2xl aspect-square" onclick="openLB('gallery',2)"><img src="https://scontent.fcmb11-3.fna.fbcdn.net/v/t39.30808-6/469527466_122133402398444703_9109036036572645698_n.jpg?_nc_cat=100&amp;ccb=1-7&amp;_nc_sid=7b2446&amp;_nc_eui2=AeGd3G47cP4xnMPBaOyw_KfvwafNRNuU3CXBp81E25TcJX-wD-dG_zOvmvzmHCI7m7ZcuG-7EEy6YW-3D77z9xC_&amp;_nc_ohc=BydZubefoPoQ7kNvwEXF0mO&amp;_nc_oc=AdoTONZdK9Z7fdcRjh_m4MsepfqHu7NMFrXcDnwsWeCbqVXLlGjxARbE35lV1asPayeGOaltYXFGIAQenWmVn-iU&amp;_nc_zt=23&amp;_nc_ht=scontent.fcmb11-3.fna&amp;_nc_gid=U24N18hU88Mfeff7Wc9qJg&amp;oh=00_Af1QcI4aTUTl5piDQI1-fbk6zzCcpdqkIqmTr4t_uouV3A&amp;oe=69F1231E" alt="Gallery 3" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+<div class="anim d3 gal rounded-2xl aspect-square" onclick="openLB('gallery',3)"><img src="https://scontent.fcmb12-1.fna.fbcdn.net/v/t39.30808-6/469074611_122131902752444703_1153454282348396179_n.jpg?_nc_cat=106&amp;ccb=1-7&amp;_nc_sid=13d280&amp;_nc_eui2=AeE7EG1sJTdaefzgMAj5r6IFvRQOeI-tUFu9FA54j61QW2b-HAte7Pf5IhJYy-K4EGnl9XnfgKOhl0JAQ5MSrSVv&amp;_nc_ohc=I3fnWJBuQDQQ7kNvwFC4f3f&amp;_nc_oc=Adp7JLlk6_NagaXj3hPxEglgUh-tq4LqIZtYwNzVD5HnWmGgIZX89oLe-MtZarO8M5MEBu9P4bCLQyAD44CzpYbM&amp;_nc_zt=23&amp;_nc_ht=scontent.fcmb12-1.fna&amp;_nc_gid=Yeuf5OMTrV5CLBt9XbZKYw&amp;oh=00_Af1SulSqEnoYk5ldUq321eWVkWuF0OQvyBcNuT_P5rcFPw&amp;oe=69F11685" alt="Gallery 4" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+<div class="anim gal rounded-2xl aspect-square" onclick="openLB('gallery',4)"><img src="https://scontent.fcmb11-3.fna.fbcdn.net/v/t39.30808-6/469053154_122131902494444703_3276742338202969963_n.jpg?_nc_cat=105&amp;ccb=1-7&amp;_nc_sid=13d280&amp;_nc_eui2=AeFR268do-fN4_ynMeckdZ-FL9lEUnArOcwv2URScCs5zNEwaXenQgqNAwOUT-UMPcCp1iMMusDZipF5XZCHwHc6&amp;_nc_ohc=o4ACL6GM9PMQ7kNvwGA_zY3&amp;_nc_oc=Adpd_JQboqR17wF5UDgkMf0l2XWiwuFaHCmB-PvzFgo2XU7A822jxYZJxSLHjwChl3_bWgTQ8IB6Jl70rrTniDWU&amp;_nc_zt=23&amp;_nc_ht=scontent.fcmb11-3.fna&amp;_nc_gid=0amiAEE1uGKPNANorymChg&amp;oh=00_Af2D21m0xXx3Zxjs_Kcq5W5gQ-c92vINQjxkp-QhK2-wZQ&amp;oe=69F0F514" alt="Gallery 5" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+<div class="anim d1 gal rounded-2xl aspect-square" onclick="openLB('gallery',5)"><img src="https://scontent.fcmb3-2.fna.fbcdn.net/v/t39.30808-6/469042164_122131902512444703_8307997938000268959_n.jpg?_nc_cat=109&amp;ccb=1-7&amp;_nc_sid=13d280&amp;_nc_eui2=AeEH9AETKGatFFcF1yfFx7b7aKuIPkfyuhtoq4g-R_K6GwLkmicejatBdMocy26t_quvmkV22srPTn7CKACAvKUN&amp;_nc_ohc=RuVPUane-0YQ7kNvwHr0o_4&amp;_nc_oc=Adoe7JJ7AYZoDhi9TJV3QjMuhBp3ejC9yF3_XUXlxjV_VI2_R8hSURYobWISVkxwpUnnYdiVYIQBqQAnpL4fPPma&amp;_nc_zt=23&amp;_nc_ht=scontent.fcmb3-2.fna&amp;_nc_gid=11cL0mW-1493sVeH_KHKlg&amp;oh=00_Af1bAZVfbTmnJcHoIsXK-9MeImg5sQUP5_ocpie6QE6FuA&amp;oe=69F10F50" alt="Gallery 6" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+<div class="anim d2 gal rounded-2xl aspect-square" onclick="openLB('gallery',6)"><img src="https://scontent.fcmb3-2.fna.fbcdn.net/v/t39.30808-6/469095111_122131902500444703_5503601508785614433_n.jpg?_nc_cat=109&amp;ccb=1-7&amp;_nc_sid=13d280&amp;_nc_eui2=AeEMVYJVJQVWWaFaEkw6sq2pXXMVOd9z_HtdcxU533P8e-b3cWJcayCmPYewOqVf1QFMhX17s0t9id48IO1ev7Ys&amp;_nc_ohc=lC2nFOTZGBgQ7kNvwFirudY&amp;_nc_oc=Adp2X986QCFqrusxbnjNv01h_bztTZrtsfP05LRNn1LL20choi9nd9CxZXctOZEWywA5rpRWMmJyUbaj0xpiSHEJ&amp;_nc_zt=23&amp;_nc_ht=scontent.fcmb3-2.fna&amp;_nc_gid=Zq4_3PtdIkTlCrB2jlKR9g&amp;oh=00_Af2EIKJwmX3un1ThGqsSxP6Izp3IlZLBHWp8-XLY9jMjSQ&amp;oe=69F113BF" alt="Gallery 7" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+<div class="anim d3 gal rounded-2xl aspect-square" onclick="openLB('gallery',7)"><img src="https://scontent.fcmb3-3.fna.fbcdn.net/v/t39.30808-6/468887585_122131902704444703_2132424655698794477_n.jpg?_nc_cat=108&amp;ccb=1-7&amp;_nc_sid=13d280&amp;_nc_eui2=AeGIMsYpWA4u2_c3L8X62Bv6RODEz3rQLcNE4MTPetAtw2_yHjbaUkRh3LHqMcH1xuKxz94GuOhdJ6rQD0VZiHDW&amp;_nc_ohc=wm5HCkLHBDAQ7kNvwHqSuM6&amp;_nc_oc=AdqqhpmQ56YfWg4IXdOQCu_BKtW-vQJkhSt2F2NPOpvoBop8AdbyEGEcr3OTvq0vfMfeZft4BFSvrFdeqXq9g7U7&amp;_nc_zt=23&amp;_nc_ht=scontent.fcmb3-3.fna&amp;_nc_gid=rPqkfQ3YNe8dJgfc6oyWaA&amp;oh=00_Af1ZJJjOeJCaFDBCtJPkGWmjk-MiZF9afWbPwmeDv3Vcjg&amp;oe=69F107C3" alt="Gallery 8" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+<div class="anim gal rounded-2xl aspect-square" onclick="openLB('gallery',8)"><img src="https://scontent.fcmb12-1.fna.fbcdn.net/v/t39.30808-6/468779913_122131622546444703_3766474850369726851_n.jpg?_nc_cat=102&amp;ccb=1-7&amp;_nc_sid=2a1932&amp;_nc_eui2=AeHafozJqfDfrWNS1UKPGG-UXDyU2jR8KNJcPJTaNHwo0lzR63s34A5xITx7dFgz51vFsItbu3jw2FE0dyBpvejb&amp;_nc_ohc=iVyXJ5aP-AQQ7kNvwFATtu7&amp;_nc_oc=AdpwKa6alaotkm5i7gTLbSBdvtN8tE3keHZHEAP4hjaVyvJBbPTtVQqxhaxrnIDX_4rxoDbmianBxiRP2fTH6-Y7&amp;_nc_zt=23&amp;_nc_ht=scontent.fcmb12-1.fna&amp;_nc_gid=6Zp9tad9yQcG36HTHeoElw&amp;oh=00_Af0_8L_G1aAl72v4jWErHE6iA8zadtq0L_oyThGSxiKwWg&amp;oe=69F11D9D" alt="Gallery 9" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+<div class="anim d1 gal rounded-2xl aspect-square" onclick="openLB('gallery',9)"><img src="https://scontent.fcmb12-1.fna.fbcdn.net/v/t39.30808-6/657235097_122199401438444703_2252518698130910267_n.jpg?_nc_cat=102&amp;ccb=1-7&amp;_nc_sid=7b2446&amp;_nc_eui2=AeHdiGP-PJISksKKqriUTXO09Vfh555homv1V-HnnmGia28ms9svmDMJ18qQBJHak9w3N1ZgBb_sEBt5Ci8Nu_Iq&amp;_nc_ohc=7lRx9MP9BdYQ7kNvwE1ZtUs&amp;_nc_oc=AdpZbbw-h4WgS6LvDkaWDKcDxmGu0n07E8N3O1LD0g1-0Ch8T6gJiXfQfFE18B4sj9LXptlv35ubM4kg-3nEow2n&amp;_nc_zt=23&amp;_nc_ht=scontent.fcmb12-1.fna&amp;_nc_gid=x0O5CTVEFEq6G8Tn8Ot-tw&amp;oh=00_Af2m8D_JHn1V8LxGoK6R1NWZogrEnNjAHzrzR8rx6e3rPQ&amp;oe=69F10A98" alt="Gallery 10" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+<div class="anim d2 gal rounded-2xl aspect-square" onclick="openLB('gallery',10)"><img src="https://scontent.fcmb3-3.fna.fbcdn.net/v/t39.30808-6/520009601_122167858784444703_5722171456566013042_n.jpg?_nc_cat=103&amp;ccb=1-7&amp;_nc_sid=7b2446&amp;_nc_eui2=AeEiMcjfXk1ac3HodBATEvFFRvROi6STYHpG9E6LpJNgeq9w2Qw34hrQ3wGaB_8UihslAUd7QfG2wMEbRYt4vf0-&amp;_nc_ohc=3U6-h5-9RUUQ7kNvwFBMP-6&amp;_nc_oc=AdqHdgLPOQzl18tsh3zA5RyFGu-kUhZPGRoNAni_XGfE_AQDgKxGrY204Yowh3ikaCl-YUl1zpUxEy0_4cJhf4Pg&amp;_nc_zt=23&amp;_nc_ht=scontent.fcmb3-3.fna&amp;_nc_gid=Sos0H7bSpznQqUoNie-EeQ&amp;oh=00_Af10VQK7MAlN7M5kiyYM14feLmrbXgERXQnagWZtYbJvlQ&amp;oe=69F1053E" alt="Gallery 11" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+<div class="anim d3 gal rounded-2xl aspect-square" onclick="openLB('gallery',11)"><img src="https://scontent.fcmb12-1.fna.fbcdn.net/v/t39.30808-6/518310876_122167648544444703_3649142927813425674_n.jpg?_nc_cat=106&amp;ccb=1-7&amp;_nc_sid=13d280&amp;_nc_eui2=AeEWd74H5xEPACmcB61GgQcqSI8vdiu50iBIjy92K7nSIFaV7FzxFWL5IDRMJxC7t3RfWDgkEfxSL4AJiPAfydaw&amp;_nc_ohc=fvVbTazsNcoQ7kNvwGpcsS6&amp;_nc_oc=Adq_FtY0E91IF3hki9bCuXeI77qykl8nXW5Wk43zI3kpW-1lvR_PksSYdEKqo6rtZRnWM8P6tYRVrGIg2d4hPOht&amp;_nc_zt=23&amp;_nc_ht=scontent.fcmb12-1.fna&amp;_nc_gid=pe2BkAyHAXeSOmnR22ALmg&amp;oh=00_Af1E9WFt1eKA6WCsN8_ru98sVppySrYbqNIS_Wq5FiWT6A&amp;oe=69F10415" alt="Gallery 12" class="w-full h-full object-cover rounded-2xl"><div class="gov"><span class="iconify text-white" data-icon="lucide:maximize-2" data-width="20"></span></div></div>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="py-20 lg:py-28 bg-white relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+<div class="text-center mb-16">
+<span class="anim inline-flex items-center gap-2 px-3 py-1.5 bg-gold-500/10 border border-gold-500/20 rounded-full text-gold-700 text-xs tracking-[2px] uppercase font-medium mb-4">
+<span class="iconify" data-icon="lucide:star" data-width="12"></span>Reviews</span>
+<h2 class="anim d1 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brown-900 leading-tight mb-4">What Our Guests <span class="text-gold-600">Say</span></h2>
+<div class="anim d2 sdiv mb-6"></div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="anim rcard card-h bg-brown-50 rounded-2xl p-6 border border-brown-100">
+<div class="flex items-center gap-1 mb-3"><span class="text-gold-500">⭐⭐⭐⭐⭐</span></div>
+<p class="text-brown-700 text-sm leading-relaxed mb-4">"Delicious meals for the price. Definitely worth visiting. The rice and curry was outstanding and portions were very generous!"</p>
+<div class="flex items-center gap-3 pt-4 border-t border-brown-100">
+<div class="w-10 h-10 bg-gradient-to-br from-gold-500 to-gold-700 rounded-full flex items-center justify-center text-white font-bold text-sm">N</div>
+<div><p class="font-semibold text-brown-900 text-sm">Nimal P.</p><p class="text-brown-400 text-xs">Local Guide</p></div></div></div>
+<div class="anim d1 rcard card-h bg-brown-50 rounded-2xl p-6 border border-brown-100">
+<div class="flex items-center gap-1 mb-3"><span class="text-gold-500">⭐⭐⭐⭐</span></div>
+<p class="text-brown-700 text-sm leading-relaxed mb-4">"Food is really good and portions are fair. Love the kottu roti here — perfectly spiced. Will come back again with the family."</p>
+<div class="flex items-center gap-3 pt-4 border-t border-brown-100">
+<div class="w-10 h-10 bg-gradient-to-br from-brown-600 to-brown-800 rounded-full flex items-center justify-center text-white font-bold text-sm">S</div>
+<div><p class="font-semibold text-brown-900 text-sm">Sanduni K.</p><p class="text-brown-400 text-xs">Verified Customer</p></div></div></div>
+<div class="anim d2 rcard card-h bg-brown-50 rounded-2xl p-6 border border-brown-100">
+<div class="flex items-center gap-1 mb-3"><span class="text-gold-500">⭐⭐⭐⭐⭐</span></div>
+<p class="text-brown-700 text-sm leading-relaxed mb-4">"Great family-friendly atmosphere with quick service. The AC dining area is comfortable and the staff are super friendly."</p>
+<div class="flex items-center gap-3 pt-4 border-t border-brown-100">
+<div class="w-10 h-10 bg-gradient-to-br from-gold-600 to-gold-800 rounded-full flex items-center justify-center text-white font-bold text-sm">R</div>
+<div><p class="font-semibold text-brown-900 text-sm">Ruwan M.</p><p class="text-brown-400 text-xs">Regular customer</p></div></div></div>
+<div class="anim d3 rcard card-h bg-brown-50 rounded-2xl p-6 border border-brown-100">
+<div class="flex items-center gap-1 mb-3"><span class="text-gold-500">⭐⭐⭐⭐</span></div>
+<p class="text-brown-700 text-sm leading-relaxed mb-4">"Affordable and tasty Sri Lankan meals. This is our go-to spot for family dinners. The hoppers are the best in the area!"</p>
+<div class="flex items-center gap-3 pt-4 border-t border-brown-100">
+<div class="w-10 h-10 bg-gradient-to-br from-gold-400 to-gold-600 rounded-full flex items-center justify-center text-white font-bold text-sm">A</div>
+<div><p class="font-semibold text-brown-900 text-sm">Amaya D.</p><p class="text-brown-400 text-xs">Verified Customer</p></div></div></div>
+</div>
+<div class="anim mt-12 text-center">
+<div class="inline-flex items-center gap-4 px-8 py-4 bg-brown-50 rounded-2xl border border-brown-100">
+<div class="flex items-center gap-1 text-gold-500 text-xl">⭐⭐⭐⭐⭐</div>
+<div class="text-left"><p class="font-bold text-brown-900 text-lg">4.5 / 5.0</p><p class="text-brown-500 text-xs">Based on Google Reviews</p></div>
+</div></div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-20 lg:py-28 bg-gradient-to-b from-brown-950 to-brown-900 relative overflow-hidden">
+<div class="hero-pat absolute inset-0 opacity-50"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+<div class="text-center mb-16">
+<span class="anim inline-flex items-center gap-2 px-3 py-1.5 bg-gold-500/10 border border-gold-500/20 rounded-full text-gold-400 text-xs tracking-[2px] uppercase font-medium mb-4">
+<span class="iconify" data-icon="lucide:concierge-bell" data-width="12"></span>Our Services</span>
+<h2 class="anim d1 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">Dining <span class="gold-txt">Your Way</span></h2>
+<div class="anim d2 sdiv mb-6"></div>
+</div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="anim svc card-h bg-white/5 border border-white/10 rounded-2xl p-8 text-center backdrop-blur-sm group">
+<div class="w-16 h-16 bg-gold-500/10 border border-gold-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-gold-500/20 transition-colors">
+<span class="iconify text-gold-400" data-icon="lucide:utensils" data-width="28"></span></div>
+<h3 class="text-white font-serif font-bold text-xl mb-2">Dine-In</h3><p class="text-white/50 text-sm">Enjoy your meal in our comfortable, air-conditioned dining area with family and friends.</p></div>
+<div class="anim d1 svc card-h bg-white/5 border border-white/10 rounded-2xl p-8 text-center backdrop-blur-sm group">
+<div class="w-16 h-16 bg-gold-500/10 border border-gold-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-gold-500/20 transition-colors">
+<span class="iconify text-gold-400" data-icon="lucide:package" data-width="28"></span></div>
+<h3 class="text-white font-serif font-bold text-xl mb-2">Takeaway</h3><p class="text-white/50 text-sm">Grab your favorites to go. Quick packaging, fresh and hot — ready when you are.</p></div>
+<div class="anim d2 svc card-h bg-white/5 border border-white/10 rounded-2xl p-8 text-center backdrop-blur-sm group">
+<div class="w-16 h-16 bg-gold-500/10 border border-gold-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-gold-500/20 transition-colors">
+<span class="iconify text-gold-400" data-icon="lucide:truck" data-width="28"></span></div>
+<h3 class="text-white font-serif font-bold text-xl mb-2">Delivery</h3><p class="text-white/50 text-sm">Order via Uber Eats and enjoy Grand Sanmiri at home. Fast and reliable delivery.</p></div>
+<div class="anim d1 svc card-h bg-white/5 border border-white/10 rounded-2xl p-8 text-center backdrop-blur-sm group">
+<div class="w-16 h-16 bg-gold-500/10 border border-gold-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-gold-500/20 transition-colors">
+<span class="iconify text-gold-400" data-icon="lucide:car" data-width="28"></span></div>
+<h3 class="text-white font-serif font-bold text-xl mb-2">Drive-Through</h3><p class="text-white/50 text-sm">Pick up your order without leaving the car. Quick, convenient, and hassle-free.</p></div>
+<div class="anim d2 svc card-h bg-white/5 border border-white/10 rounded-2xl p-8 text-center backdrop-blur-sm group">
+<div class="w-16 h-16 bg-gold-500/10 border border-gold-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-gold-500/20 transition-colors">
+<span class="iconify text-gold-400" data-icon="lucide:party-popper" data-width="28"></span></div>
+<h3 class="text-white font-serif font-bold text-xl mb-2">Catering</h3><p class="text-white/50 text-sm">Let us cater your next event with authentic Sri Lankan cuisine that your guests will love.</p></div>
+<div class="anim d3 svc card-h bg-white/5 border border-white/10 rounded-2xl p-8 text-center backdrop-blur-sm group">
+<div class="w-16 h-16 bg-gold-500/10 border border-gold-500/20 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-gold-500/20 transition-colors">
+<span class="iconify text-gold-400" data-icon="lucide:door-open" data-width="28"></span></div>
+<h3 class="text-white font-serif font-bold text-xl mb-2">Private Dining</h3><p class="text-white/50 text-sm">Reserve our private space for intimate gatherings, meetings, or special celebrations.</p></div>
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-20 lg:py-28 bg-white relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16">
+<span class="anim inline-flex items-center gap-2 px-3 py-1.5 bg-gold-500/10 border border-gold-500/20 rounded-full text-gold-700 text-xs tracking-[2px] uppercase font-medium mb-4">
+<span class="iconify" data-icon="lucide:sparkles" data-width="12"></span>Features</span>
+<h2 class="anim d1 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brown-900 leading-tight mb-4">Everything You <span class="text-gold-600">Need</span></h2>
+<div class="anim d2 sdiv mb-6"></div>
+</div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+<div class="anim card-h text-center p-6 bg-brown-50 rounded-2xl border border-brown-100 group">
+<div class="w-14 h-14 bg-gradient-to-br from-gold-500/20 to-gold-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+<span class="iconify text-gold-600" data-icon="lucide:sun" data-width="24"></span></div>
+<h3 class="font-semibold text-brown-900 text-sm mb-1">Rooftop Seating</h3><p class="text-brown-500 text-xs">Dine under the stars</p></div>
+<div class="anim d1 card-h text-center p-6 bg-brown-50 rounded-2xl border border-brown-100 group">
+<div class="w-14 h-14 bg-gradient-to-br from-gold-500/20 to-gold-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+<span class="iconify text-gold-600" data-icon="lucide:music" data-width="24"></span></div>
+<h3 class="font-semibold text-brown-900 text-sm mb-1">Live Music</h3><p class="text-brown-500 text-xs">Enjoy live entertainment</p></div>
+<div class="anim d2 card-h text-center p-6 bg-brown-50 rounded-2xl border border-brown-100 group">
+<div class="w-14 h-14 bg-gradient-to-br from-gold-500/20 to-gold-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+<span class="iconify text-gold-600" data-icon="lucide:snowflake" data-width="24"></span></div>
+<h3 class="font-semibold text-brown-900 text-sm mb-1">Air-Conditioned</h3><p class="text-brown-500 text-xs">Cool and comfortable</p></div>
+<div class="anim d3 card-h text-center p-6 bg-brown-50 rounded-2xl border border-brown-100 group">
+<div class="w-14 h-14 bg-gradient-to-br from-gold-500/20 to-gold-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+<span class="iconify text-gold-600" data-icon="lucide:accessibility" data-width="24"></span></div>
+<h3 class="font-semibold text-brown-900 text-sm mb-1">Wheelchair Access</h3><p class="text-brown-500 text-xs">Fully accessible</p></div>
+<div class="anim d4 card-h text-center p-6 bg-brown-50 rounded-2xl border border-brown-100 group">
+<div class="w-14 h-14 bg-gradient-to-br from-gold-500/20 to-gold-600/20 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+<span class="iconify text-gold-600" data-icon="lucide:credit-card" data-width="24"></span></div>
+<h3 class="font-semibold text-brown-900 text-sm mb-1">Card Payments</h3><p class="text-brown-500 text-xs">Credit and Debit accepted</p></div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 lg:py-28 bg-brown-50 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+<div class="text-center mb-16">
+<span class="anim inline-flex items-center gap-2 px-3 py-1.5 bg-gold-500/10 border border-gold-500/20 rounded-full text-gold-700 text-xs tracking-[2px] uppercase font-medium mb-4">
+<span class="iconify" data-icon="lucide:map-pin" data-width="12"></span>Contact Us</span>
+<h2 class="anim d1 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brown-900 leading-tight mb-4">Visit <span class="text-gold-600">Grand Sanmiri</span></h2>
+<div class="anim d2 sdiv mb-6"></div>
+</div>
+<div class="grid lg:grid-cols-2 gap-10">
+<div>
+<div class="anim bg-white rounded-2xl p-8 shadow-lg border border-brown-100 mb-6">
+<h3 class="font-serif font-bold text-xl text-brown-900 mb-6">Get In Touch</h3>
+<div class="space-y-5">
+<div class="flex items-start gap-4"><div class="w-11 h-11 bg-gold-500/10 rounded-xl flex items-center justify-center flex-shrink-0"><span class="iconify text-gold-600" data-icon="lucide:map-pin" data-width="20"></span></div><div><p class="font-semibold text-brown-900 text-sm">Address</p><p class="text-brown-600 text-sm">154/A, High Level Road, Godagama, Homagama</p></div></div>
+<div class="flex items-start gap-4"><div class="w-11 h-11 bg-gold-500/10 rounded-xl flex items-center justify-center flex-shrink-0"><span class="iconify text-gold-600" data-icon="lucide:phone" data-width="20"></span></div><div><p class="font-semibold text-brown-900 text-sm">Phone</p><a href="tel:+94117114115" class="text-gold-600 text-sm hover:text-gold-700 transition-colors font-medium">+94 117 114 115</a></div></div>
+<div class="flex items-start gap-4"><div class="w-11 h-11 bg-gold-500/10 rounded-xl flex items-center justify-center flex-shrink-0"><span class="iconify text-gold-600" data-icon="lucide:mail" data-width="20"></span></div><div><p class="font-semibold text-brown-900 text-sm">Email</p><a href="mailto:grandsanmirigodagama@gmail.com" class="text-gold-600 text-sm hover:text-gold-700 transition-colors font-medium break-all">grandsanmirigodagama@gmail.com</a></div></div>
+<div class="flex items-start gap-4"><div class="w-11 h-11 bg-gold-500/10 rounded-xl flex items-center justify-center flex-shrink-0"><span class="iconify text-gold-600" data-icon="lucide:clock" data-width="20"></span></div><div><p class="font-semibold text-brown-900 text-sm">Hours</p><p class="text-brown-600 text-sm">Open Daily - 10:00 AM to 10:00 PM</p></div></div>
+</div></div>
+<div class="anim d1 flex flex-col sm:flex-row gap-3">
+<a href="https://maps.app.goo.gl/csdRYbiJnYFuUQqH9" target="_blank" class="flex-1 flex items-center justify-center gap-2 px-5 py-3.5 bg-gradient-to-r from-gold-600 to-gold-500 text-brown-950 font-bold rounded-xl text-sm shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 hover:scale-[1.02] transition-all duration-300">
+<span class="iconify" data-icon="lucide:navigation" data-width="16"></span>Get Directions</a>
+<a href="https://www.ubereats.com/lk/store/sanmiri-restaurant-godagama-kosgaha-yata-kade/whLSVPJiU7aO22apqa49vg" target="_blank" class="flex-1 flex items-center justify-center gap-2 px-5 py-3.5 bg-brown-900 text-white font-bold rounded-xl text-sm shadow-lg hover:bg-brown-800 hover:scale-[1.02] transition-all duration-300">
+<span class="iconify" data-icon="lucide:shopping-bag" data-width="16"></span>Order on Uber Eats</a>
+</div>
+<div class="anim d2 mt-6 flex items-center gap-3">
+<a href="https://web.facebook.com/p/Grand-Sanmiri-Family-Restaurant-61563341091138/" target="_blank" class="w-11 h-11 bg-white rounded-xl border border-brown-100 flex items-center justify-center text-brown-500 hover:text-gold-600 hover:border-gold-200 shadow-sm hover:shadow-md transition-all">
+<span class="iconify" data-icon="lucide:facebook" data-width="18"></span></a>
+<a href="https://wa.me/94117114115" target="_blank" class="w-11 h-11 bg-white rounded-xl border border-brown-100 flex items-center justify-center text-brown-500 hover:text-green-600 hover:border-green-200 shadow-sm hover:shadow-md transition-all">
+<span class="iconify" data-icon="lucide:message-circle" data-width="18"></span></a>
+<a href="tel:+94117114115" class="w-11 h-11 bg-white rounded-xl border border-brown-100 flex items-center justify-center text-brown-500 hover:text-gold-600 hover:border-gold-200 shadow-sm hover:shadow-md transition-all">
+<span class="iconify" data-icon="lucide:phone" data-width="18"></span></a>
+<a href="mailto:grandsanmirigodagama@gmail.com" class="w-11 h-11 bg-white rounded-xl border border-brown-100 flex items-center justify-center text-brown-500 hover:text-gold-600 hover:border-gold-200 shadow-sm hover:shadow-md transition-all">
+<span class="iconify" data-icon="lucide:mail" data-width="18"></span></a>
+</div>
+</div>
+<div class="anim d1">
+<div class="rounded-2xl overflow-hidden shadow-lg border border-brown-100 h-full min-h-[400px]">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.3279258964585!2d80.029454!3d6.8512382999999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25300668974e7%3A0x966868ad8b80bf9a!2sGrand%20Sanmiri%20Family%20Restaurant!5e0!3m2!1sen!2slk!4v1777019635358!5m2!1sen!2slk" width="100%" height="100%" style="border:0;min-height:400px" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Grand Sanmiri Location"></iframe>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="py-16 bg-gradient-to-r from-brown-950 via-brown-900 to-brown-950 relative overflow-hidden">
+<div class="hero-pat absolute inset-0 opacity-50"></div>
+<div class="max-w-4xl mx-auto px-4 text-center relative">
+<h2 class="anim font-serif text-3xl sm:text-4xl font-bold text-white mb-4">Ready for a <span class="gold-txt">Delicious Meal</span>?</h2>
+<p class="anim d1 text-white/60 text-base mb-8 max-w-lg mx-auto">Join us at Grand Sanmiri for an unforgettable dining experience. Call ahead for reservations or order online.</p>
+<div class="anim d2 flex flex-col sm:flex-row items-center justify-center gap-4">
+<a href="tel:+94117114115" class="flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-gold-600 to-gold-500 text-brown-950 font-bold rounded-full text-sm shadow-lg shadow-gold-500/30 hover:shadow-gold-500/50 hover:scale-105 transition-all">
+<span class="iconify" data-icon="lucide:phone" data-width="18"></span>Call +94 117 114 115</a>
+<a href="https://www.ubereats.com/lk/store/sanmiri-restaurant-godagama-kosgaha-yata-kade/whLSVPJiU7aO22apqa49vg" target="_blank" class="flex items-center gap-2 px-8 py-4 border-2 border-white/20 text-white font-semibold rounded-full text-sm hover:border-gold-400 hover:text-gold-400 transition-all">
+<span class="iconify" data-icon="lucide:shopping-bag" data-width="18"></span>Order on Uber Eats</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-brown-950 pt-16 pb-6 relative overflow-hidden">
+<div class="hero-pat absolute inset-0 opacity-30"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+<div class="lg:col-span-1">
+<a href="#hero" class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-white font-serif font-bold text-sm">G</div>
+<div><span class="text-white font-serif font-bold text-base block leading-tight">Grand Sanmiri</span><span class="text-gold-400 text-[9px] tracking-[2px] uppercase">Family Restaurant</span></div>
+</a>
+<p class="text-white/50 text-sm leading-relaxed mb-5">Authentic Sri Lankan cuisine served with love in Godagama. Affordable, delicious, and family-friendly.</p>
+<div class="flex items-center gap-3">
+<a href="https://web.facebook.com/p/Grand-Sanmiri-Family-Restaurant-61563341091138/" target="_blank" class="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center text-white/50 hover:text-gold-400 hover:border-gold-500/30 transition-all"><span class="iconify" data-icon="lucide:facebook" data-width="16"></span></a>
+<a href="https://wa.me/94117114115" target="_blank" class="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center text-white/50 hover:text-green-400 hover:border-green-500/30 transition-all"><span class="iconify" data-icon="lucide:message-circle" data-width="16"></span></a>
+<a href="tel:+94117114115" class="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center text-white/50 hover:text-gold-400 hover:border-gold-500/30 transition-all"><span class="iconify" data-icon="lucide:phone" data-width="16"></span></a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-semibold text-sm mb-5 flex items-center gap-2"><span class="w-8 h-[2px] bg-gold-500"></span>Quick Links</h4>
+<ul class="space-y-3">
+<li><a href="#about" class="text-white/50 text-sm hover:text-gold-400 transition-colors">About Us</a></li>
+<li><a href="#menu" class="text-white/50 text-sm hover:text-gold-400 transition-colors">Our Menu</a></li>
+<li><a href="#gallery" class="text-white/50 text-sm hover:text-gold-400 transition-colors">Gallery</a></li>
+<li><a href="#reviews" class="text-white/50 text-sm hover:text-gold-400 transition-colors">Reviews</a></li>
+<li><a href="#services" class="text-white/50 text-sm hover:text-gold-400 transition-colors">Services</a></li>
+<li><a href="#contact" class="text-white/50 text-sm hover:text-gold-400 transition-colors">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-semibold text-sm mb-5 flex items-center gap-2"><span class="w-8 h-[2px] bg-gold-500"></span>Services</h4>
+<ul class="space-y-3">
+<li><span class="text-white/50 text-sm">Dine-In</span></li>
+<li><span class="text-white/50 text-sm">Takeaway</span></li>
+<li><span class="text-white/50 text-sm">Delivery</span></li>
+<li><span class="text-white/50 text-sm">Drive-Through</span></li>
+<li><span class="text-white/50 text-sm">Catering</span></li>
+<li><span class="text-white/50 text-sm">Private Dining</span></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-semibold text-sm mb-5 flex items-center gap-2"><span class="w-8 h-[2px] bg-gold-500"></span>Contact Info</h4>
+<ul class="space-y-4">
+<li class="flex items-start gap-3"><span class="iconify text-gold-500 mt-0.5 flex-shrink-0" data-icon="lucide:map-pin" data-width="14"></span><span class="text-white/50 text-sm">154/A, High Level Road, Godagama, Homagama</span></li>
+<li class="flex items-center gap-3"><span class="iconify text-gold-500 flex-shrink-0" data-icon="lucide:phone" data-width="14"></span><a href="tel:+94117114115" class="text-white/50 text-sm hover:text-gold-400 transition-colors">+94 117 114 115</a></li>
+<li class="flex items-center gap-3"><span class="iconify text-gold-500 flex-shrink-0" data-icon="lucide:mail" data-width="14"></span><a href="mailto:grandsanmirigodagama@gmail.com" class="text-white/50 text-sm hover:text-gold-400 transition-colors break-all">grandsanmirigodagama@gmail.com</a></li>
+<li class="flex items-center gap-3"><span class="iconify text-gold-500 flex-shrink-0" data-icon="lucide:clock" data-width="14"></span><span class="text-white/50 text-sm">Daily 10 AM to 10 PM</span></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-white/10 pt-6">
+<div class="flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-white/30 text-xs text-center md:text-left">© 2026 Grand Sanmiri Family Restaurant. All Rights Reserved.</p>
+<div class="flex items-center gap-6">
+<a href="#" class="text-white/30 text-xs hover:text-gold-400 transition-colors">Privacy Policy</a>
+<a href="#" class="text-white/30 text-xs hover:text-gold-400 transition-colors">Terms of Service</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/94117114115?text=Hello%20Grand%20Sanmiri!%20I%20would%20like%20to%20make%20a%20reservation." target="_blank" class="wa-float" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Mobile Call Bar -->
+<a href="tel:+94117114115" class="mob-call" aria-label="Call Now">
+<span class="iconify" data-icon="lucide:phone" data-width="20"></span>
+Call Now - +94 117 114 115
+</a>
+
+<!-- Lightbox -->
+<div class="lb" id="lb">
+<button class="lb-close" onclick="closeLB()" aria-label="Close"><span class="iconify" data-icon="lucide:x" data-width="22"></span></button>
+<button class="lb-btn lb-prev" onclick="navLB(-1)" aria-label="Previous"><span class="iconify" data-icon="lucide:chevron-left" data-width="24"></span></button>
+<img id="lbImg" src="" alt="Full view">
+<button class="lb-btn lb-next" onclick="navLB(1)" aria-label="Next"><span class="iconify" data-icon="lucide:chevron-right" data-width="24"></span></button>
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 text-sm" id="lbCount"></div>
+</div>
+
+<script>
+const nb=document.getElementById('navbar'),hb=document.getElementById('hamBtn'),mm=document.getElementById('mmenu'),mo=document.getElementById('mover');
+window.addEventListener('scroll',()=>{nb.classList.toggle('nav-scrolled',window.scrollY>50)});
+hb.addEventListener('click',()=>{hb.classList.toggle('on');mm.classList.toggle('on');mo.classList.toggle('on');document.body.style.overflow=mm.classList.contains('on')?'hidden':''});
+mo.addEventListener('click',closeMM);
+function closeMM(){hb.classList.remove('on');mm.classList.remove('on');mo.classList.remove('on');document.body.style.overflow=''}
+
+const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('vis')})},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+
+const mImgs=['https://lh3.googleusercontent.com/p/AF1QipNSauq70BxcOJjWaGkkGuyU2UbOyzxkY6UNdImu=w932-h1322-k-no','https://lh3.googleusercontent.com/p/AF1QipMJttSg6NAs6czyEmxp_467hNtd-B3Jme1cTv1V=w932-h1322-k-no','https://lh3.googleusercontent.com/p/AF1QipM85Y8y9LcS1rTO4JHBnh8aCnLummPUCFJDExaI=w932-h1322-k-no','https://lh3.googleusercontent.com/p/AF1QipPBiGxsOjje9u0O3Y8Bo2LgIQUR5jPgGmV-QTC7=w932-h1322-k-no','https://lh3.googleusercontent.com/p/AF1QipOye9-Bx4Cg1Ei27FwsS572XUnRzxYxcPF6R7R1=w932-h1322-k-no','https://lh3.googleusercontent.com/p/AF1QipOrJJoZzi8ALuciVjLU89c4Gqr2Q07UrhwKa6KN=w932-h1322-k-no','https://lh3.googleusercontent.com/p/AF1QipOaXL83HBOpvo_xeV2zpYA0fuCQfqiNRxxw57ZM=w932-h1322-k-no','https://lh3.googleusercontent.com/p/AF1QipO9TWI7pI0S-bndIWJXWjP0ElOzpCqKsOS9qXnA=w932-h1322-k-no'];
+
+const gImgs=['https://lh3.googleusercontent.com/gps-cs-s/APNQkAF7RJqvZXEww6LbcnvemGnEx9xNB27YE9keZeeSSPUPrW-agtEfTGfsNKL5yg7oEMsQ79nq4fL14_ztyJ-60nVLzHkDHoMs1ppWQUCbkDCDS8mPN53A8mykQ-wAL60IWE8C3gewnmMsxLMG=w1200-h1600-k-no','https://lh3.googleusercontent.com/gps-cs-s/APNQkAHaHN-r6IJVWChhYvo9_Q0h4pMbcOjcgEb1wKSMwHR9jHgyqUq8VyX1t1jY718eGhYFzmzTx5F91DJ36rVc0RXVTNgSTqz-AhKsNo7OKw6icfiTAshoHc7923qfKNR9HnyidHk=w1200-h1600-k-no','https://scontent.fcmb11-3.fna.fbcdn.net/v/t39.30808-6/469527466_122133402398444703_9109036036572645698_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGd3G47cP4xnMPBaOyw_KfvwafNRNuU3CXBp81E25TcJX-wD-dG_zOvmvzmHCI7m7ZcuG-7EEy6YW-3D77z9xC_&_nc_ohc=BydZubefoPoQ7kNvwEXF0mO&_nc_oc=AdoTONZdK9Z7fdcRjh_m4MsepfqHu7NMFrXcDnwsWeCbqVXLlGjxARbE35lV1asPayeGOaltYXFGIAQenWmVn-iU&_nc_zt=23&_nc_ht=scontent.fcmb11-3.fna&_nc_gid=U24N18hU88Mfeff7Wc9qJg&oh=00_Af1QcI4aTUTl5piDQI1-fbk6zzCcpdqkIqmTr4t_uouV3A&oe=69F1231E','https://scontent.fcmb12-1.fna.fbcdn.net/v/t39.30808-6/469074611_122131902752444703_1153454282348396179_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeE7EG1sJTdaefzgMAj5r6IFvRQOeI-tUFu9FA54j61QW2b-HAte7Pf5IhJYy-K4EGnl9XnfgKOhl0JAQ5MSrSVv&_nc_ohc=I3fnWJBuQDQQ7kNvwFC4f3f&_nc_oc=Adp7JLlk6_NagaXj3hPxEglgUh-tq4LqIZtYwNzVD5HnWmGgIZX89oLe-MtZarO8M5MEBu9P4bCLQyAD44CzpYbM&_nc_zt=23&_nc_ht=scontent.fcmb12-1.fna&_nc_gid=Yeuf5OMTrV5CLBt9XbZKYw&oh=00_Af1SulSqEnoYk5ldUq321eWVkWuF0OQvyBcNuT_P5rcFPw&oe=69F11685','https://scontent.fcmb11-3.fna.fbcdn.net/v/t39.30808-6/469053154_122131902494444703_3276742338202969963_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFR268do-fN4_ynMeckdZ-FL9lEUnArOcwv2URScCs5zNEwaXenQgqNAwOUT-UMPcCp1iMMusDZipF5XZCHwHc6&_nc_ohc=o4ACL6GM9PMQ7kNvwGA_zY3&_nc_oc=Adpd_JQboqR17wF5UDgkMf0l2XWiwuFaHCmB-PvzFgo2XU7A822jxYZJxSLHjwChl3_bWgTQ8IB6Jl70rrTniDWU&_nc_zt=23&_nc_ht=scontent.fcmb11-3.fna&_nc_gid=0amiAEE1uGKPNANorymChg&oh=00_Af2D21m0xXx3Zxjs_Kcq5W5gQ-c92vINQjxkp-QhK2-wZQ&oe=69F0F514','https://scontent.fcmb3-2.fna.fbcdn.net/v/t39.30808-6/469042164_122131902512444703_8307997938000268959_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeEH9AETKGatFFcF1yfFx7b7aKuIPkfyuhtoq4g-R_K6GwLkmicejatBdMocy26t_quvmkV22srPTn7CKACAvKUN&_nc_ohc=RuVPUane-0YQ7kNvwHr0o_4&_nc_oc=Adoe7JJ7AYZoDhi9TJV3QjMuhBp3ejC9yF3_XUXlxjV_VI2_R8hSURYobWISVkxwpUnnYdiVYIQBqQAnpL4fPPma&_nc_zt=23&_nc_ht=scontent.fcmb3-2.fna&_nc_gid=11cL0mW-1493sVeH_KHKlg&oh=00_Af1bAZVfbTmnJcHoIsXK-9MeImg5sQUP5_ocpie6QE6FuA&oe=69F10F50','https://scontent.fcmb3-2.fna.fbcdn.net/v/t39.30808-6/469095111_122131902500444703_5503601508785614433_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeEMVYJVJQVWWaFaEkw6sq2pXXMVOd9z_HtdcxU533P8e-b3cWJcayCmPYewOqVf1QFMhX17s0t9id48IO1ev7Ys&_nc_ohc=lC2nFOTZGBgQ7kNvwFirudY&_nc_oc=Adp2X986QCFqrusxbnjNv01h_bztTZrtsfP05LRNn1LL20choi9nd9CxZXctOZEWywA5rpRWMmJyUbaj0xpiSHEJ&_nc_zt=23&_nc_ht=scontent.fcmb3-2.fna&_nc_gid=Zq4_3PtdIkTlCrB2jlKR9g&oh=00_Af2EIKJwmX3un1ThGqsSxP6Izp3IlZLBHWp8-XLY9jMjSQ&oe=69F113BF','https://scontent.fcmb3-3.fna.fbcdn.net/v/t39.30808-6/468887585_122131902704444703_2132424655698794477_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeGIMsYpWA4u2_c3L8X62Bv6RODEz3rQLcNE4MTPetAtw2_yHjbaUkRh3LHqMcH1xuKxz94GuOhdJ6rQD0VZiHDW&_nc_ohc=wm5HCkLHBDAQ7kNvwHqSuM6&_nc_oc=AdqqhpmQ56YfWg4IXdOQCu_BKtW-vQJkhSt2F2NPOpvoBop8AdbyEGEcr3OTvq0vfMfeZft4BFSvrFdeqXq9g7U7&_nc_zt=23&_nc_ht=scontent.fcmb3-3.fna&_nc_gid=rPqkfQ3YNe8dJgfc6oyWaA&oh=00_Af1ZJJjOeJCaFDBCtJPkGWmjk-MiZF9afWbPwmeDv3Vcjg&oe=69F107C3','https://scontent.fcmb12-1.fna.fbcdn.net/v/t39.30808-6/468779913_122131622546444703_3766474850369726851_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=2a1932&_nc_eui2=AeHafozJqfDfrWNS1UKPGG-UXDyU2jR8KNJcPJTaNHwo0lzR63s34A5xITx7dFgz51vFsItbu3jw2FE0dyBpvejb&_nc_ohc=iVyXJ5aP-AQQ7kNvwFATtu7&_nc_oc=AdpwKa6alaotkm5i7gTLbSBdvtN8tE3keHZHEAP4hjaVyvJBbPTtVQqxhaxrnIDX_4rxoDbmianBxiRP2fTH6-Y7&_nc_zt=23&_nc_ht=scontent.fcmb12-1.fna&_nc_gid=6Zp9tad9yQcG36HTHeoElw&oh=00_Af0_8L_G1aAl72v4jWErHE6iA8zadtq0L_oyThGSxiKwWg&oe=69F11D9D','https://scontent.fcmb12-1.fna.fbcdn.net/v/t39.30808-6/657235097_122199401438444703_2252518698130910267_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHdiGP-PJISksKKqriUTXO09Vfh555homv1V-HnnmGia28ms9svmDMJ18qQBJHak9w3N1ZgBb_sEBt5Ci8Nu_Iq&_nc_ohc=7lRx9MP9BdYQ7kNvwE1ZtUs&_nc_oc=AdpZbbw-h4WgS6LvDkaWDKcDxmGu0n07E8N3O1LD0g1-0Ch8T6gJiXfQfFE18B4sj9LXptlv35ubM4kg-3nEow2n&_nc_zt=23&_nc_ht=scontent.fcmb12-1.fna&_nc_gid=x0O5CTVEFEq6G8Tn8Ot-tw&oh=00_Af2m8D_JHn1V8LxGoK6R1NWZogrEnNjAHzrzR8rx6e3rPQ&oe=69F10A98','https://scontent.fcmb3-3.fna.fbcdn.net/v/t39.30808-6/520009601_122167858784444703_5722171456566013042_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEiMcjfXk1ac3HodBATEvFFRvROi6STYHpG9E6LpJNgeq9w2Qw34hrQ3wGaB_8UihslAUd7QfG2wMEbRYt4vf0-&_nc_ohc=3U6-h5-9RUUQ7kNvwFBMP-6&_nc_oc=AdqHdgLPOQzl18tsh3zA5RyFGu-kUhZPGRoNAni_XGfE_AQDgKxGrY204Yowh3ikaCl-YUl1zpUxEy0_4cJhf4Pg&_nc_zt=23&_nc_ht=scontent.fcmb3-3.fna&_nc_gid=Sos0H7bSpznQqUoNie-EeQ&oh=00_Af10VQK7MAlN7M5kiyYM14feLmrbXgERXQnagWZtYbJvlQ&oe=69F1053E','https://scontent.fcmb12-1.fna.fbcdn.net/v/t39.30808-6/518310876_122167648544444703_3649142927813425674_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeEWd74H5xEPACmcB61GgQcqSI8vdiu50iBIjy92K7nSIFaV7FzxFWL5IDRMJxC7t3RfWDgkEfxSL4AJiPAfydaw&_nc_ohc=fvVbTazsNcoQ7kNvwGpcsS6&_nc_oc=Adq_FtY0E91IF3hki9bCuXeI77qykl8nXW5Wk43zI3kpW-1lvR_PksSYdEKqo6rtZRnWM8P6tYRVrGIg2d4hPOht&_nc_zt=23&_nc_ht=scontent.fcmb12-1.fna&_nc_gid=pe2BkAyHAXeSOmnR22ALmg&oh=00_Af1E9WFt1eKA6WCsN8_ru98sVppySrYbqNIS_Wq5FiWT6A&oe=69F10415'];
+
+let cType='',cIdx=0;
+function openLB(t,i){cType=t;cIdx=i;const imgs=t==='menu'?mImgs:gImgs;document.getElementById('lbImg').src=imgs[i];document.getElementById('lbCount').textContent=(i+1)+' / '+imgs.length;document.getElementById('lb').classList.add('on');document.body.style.overflow='hidden'}
+function closeLB(){document.getElementById('lb').classList.remove('on');document.body.style.overflow=''}
+function navLB(d){const imgs=cType==='menu'?mImgs:gImgs;cIdx=(cIdx+d+imgs.length)%imgs.length;document.getElementById('lbImg').src=imgs[cIdx];document.getElementById('lbCount').textContent=(cIdx+1)+' / '+imgs.length}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')navLB(-1);if(e.key==='ArrowRight')navLB(1)});
+document.getElementById('lb').addEventListener('click',e=>{if(e.target===document.getElementById('lb'))closeLB()});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+</script>
+</body>
+</html>
